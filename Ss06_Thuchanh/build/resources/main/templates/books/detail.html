@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layouts/base}" th:with="pageTitle=${pageTitle}">
+<body>
+<section layout:fragment="content">
+    <div class="card">
+        <h2 style="margin-top: 0;">Thông tin chi tiết sách</h2>
+        <p style="color: #4b5563; margin-top: 0;">Toàn bộ thông tin của cuốn sách đã chọn.</p>
+
+        <div class="detail-list">
+            <div class="detail-item">
+                <div class="detail-label">Mã số</div>
+                <div th:text="${book.id}">1</div>
+            </div>
+            <div class="detail-item">
+                <div class="detail-label">Tên sách</div>
+                <div th:text="${book.name}">Clean Code</div>
+            </div>
+            <div class="detail-item">
+                <div class="detail-label">Tác giả</div>
+                <div th:text="${book.author}">Robert C. Martin</div>
+            </div>
+            <div class="detail-item">
+                <div class="detail-label">Giá bán</div>
+                <div>
+                    <div class="price-block" th:classappend="${book.price >= 300000} ? 'highlight-row' : ''">
+                        <strong th:text="${book.price}">320000</strong>
+                        <span th:if="${book.price >= 300000}" class="badge badge-high" style="margin-left: .5rem;">Sách giá cao</span>
+                        <span th:unless="${book.price >= 300000}" class="badge badge-normal" style="margin-left: .5rem;">Sách giá thường</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <a class="back-link" th:href="@{/books}">&larr; Quay lại danh sách</a>
+    </div>
+</section>
+</body>
+</html>

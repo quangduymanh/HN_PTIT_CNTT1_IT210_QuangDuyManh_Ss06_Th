@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layouts/base}" th:with="pageTitle=${pageTitle}">
+<body>
+<section layout:fragment="content">
+    <div class="card">
+        <div class="grid-2">
+            <div>
+                <h2 style="margin-top: 0;">Danh sách sách</h2>
+                <p style="margin-bottom: 0; color: #4b5563;">Mỗi dòng có liên kết động đến trang chi tiết tương ứng.</p>
+            </div>
+            <div style="text-align: right; align-self: center;">
+                <span class="badge badge-high">Giá từ 300.000 trở lên sẽ được tô nổi bật</span>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+            <tr>
+                <th>Mã số</th>
+                <th>Tên sách</th>
+                <th>Tác giả</th>
+                <th>Giá bán</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="book : ${books}" th:classappend="${book.price >= 300000} ? 'highlight-row' : ''">
+                <td th:text="${book.id}">1</td>
+                <td>
+                    <a th:href="@{/books/{id}(id=${book.id})}" th:text="${book.name}">Clean Code</a>
+                </td>
+                <td th:text="${book.author}">Robert C. Martin</td>
+                <td>
+                    <span th:text="${book.price}">320000</span>
+                    <span th:if="${book.price >= 300000}" class="badge badge-high" style="margin-left: .5rem;">Hot</span>
+                    <span th:unless="${book.price >= 300000}" class="badge badge-normal" style="margin-left: .5rem;">Bình thường</span>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+</body>
+</html>

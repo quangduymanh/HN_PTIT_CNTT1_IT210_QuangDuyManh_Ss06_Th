@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<body>
+<header th:fragment="header(pageTitle)">
+    <div class="container header-inner">
+        <div>
+            <p class="header-eyebrow">Spring MVC Book Store</p>
+            <h1 class="header-title" th:text="${pageTitle}">Book Store</h1>
+        </div>
+        <nav>
+            <a class="nav-link" th:href="@{/books}">Danh sách sách</a>
+        </nav>
+    </div>
+</header>
+</body>
+</html>
